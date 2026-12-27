@@ -35,10 +35,10 @@ h2 { font: 400 clamp(2.4rem, 6vw, 4.5rem)/1 var(--type); }
   height: 100svh; min-height: 36rem; max-height: 66rem;
 }
 .wordmark {
-  height: 100%; aspect-ratio: 378 / 1296; margin-left: 1rem;
+  height: calc(100% - 2.5rem); aspect-ratio: 162.6 / 488.2; margin: 1.25rem 1rem;
   background: var(--ink);
-  -webkit-mask: url(img/wordmark-vertical.png) center / contain no-repeat;
-  mask: url(img/wordmark-vertical.png) center / contain no-repeat;
+  -webkit-mask: url(img/wordmark-vertical.svg) center / contain no-repeat;
+  mask: url(img/wordmark-vertical.svg) center / contain no-repeat;
 }
 .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; min-height: 0; }
 .hero-side { display: flex; flex-direction: column; justify-content: space-between; padding: 1.6rem var(--gut) 2.2rem 2rem; }
@@ -123,8 +123,8 @@ blockquote footer { margin-top: .8rem; font-size: 1.25rem; font-style: italic; }
 @media (max-width: 800px) {
   .hero { display: flex; flex-direction: column; height: auto; max-height: none; min-height: 0; }
   .wordmark {
-    order: 1; width: calc(100% - 2rem); height: auto; aspect-ratio: 1296 / 378; margin: 0 1rem .4rem;
-    -webkit-mask-image: url(img/wordmark.png); mask-image: url(img/wordmark.png);
+    order: 1; width: calc(100% - 2rem); height: auto; aspect-ratio: 488.2 / 162.6; margin: 0 1rem .4rem;
+    -webkit-mask-image: url(img/wordmark.svg); mask-image: url(img/wordmark.svg);
   }
   .hero-photo { order: 2; height: 58svh; object-position: 50% 40%; }
   .hero-side { display: contents; }
