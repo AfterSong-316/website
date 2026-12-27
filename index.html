@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aftersong. | emo/skramz from Wichita, Kansas</title>
+<meta name="description" content="aftersong is a three-piece emo/skramz band from Wichita, Kansas. Upcoming shows, live videos and how to reach the band.">
+<meta property="og:title" content="aftersong.">
+<meta property="og:description" content="Three-piece emo/skramz band from Wichita, Kansas.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#d9d9d5">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#shows">Skip to shows</a>
+
+<header class="hero">
+  <h1 class="wordmark"><span class="sr">aftersong.</span></h1>
+  <img class="hero-photo" src="img/photo-live.jpg" width="690" height="1280" alt="The band screaming into microphones at The Furnace, printed as a red halftone with trailing ghost images">
+  <div class="hero-side">
+    <nav aria-label="Main">
+      <a href="#shows">shows</a>
+      <a href="#videos">videos</a>
+      <a href="#band">band</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="hero-info">
+      <p class="intro">Three-piece emo/skramz band from Wichita, Kansas.</p>
+      <div class="next" id="next-show" hidden>
+        <p>next show</p>
+        <p class="next-date"></p>
+        <p class="next-place"></p>
+        <a href="#shows">see the flyer</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="shows" class="shows">
+  <h2>shows</h2>
+  <!-- To add a show: copy an <article>, change data-date (YYYY-MM-DD) and the details.
+       The page moves it to "already happened" by itself the day after. -->
+  <div id="upcoming">
+    <article class="show" data-date="2027-01-15" data-place="The Furnace, Wichita">
+      <img src="img/flyer-jan15.jpg" width="511" height="640" loading="lazy" alt="Flyer: an experimental, noisy night at The Furnace, January 15th, 2027">
+      <div>
+        <h3><time datetime="2027-01-15">Friday, January 15</time></h3>
+        <p class="where">The Furnace, 2225 E Central, Wichita</p>
+        <p class="bill">Aftersong / Mizerin / Cruel Autopsy / Don't Die I Miss You / This Is More Than a Place / Badger n' Coyote / secret set</p>
+        <p>Doors 6:00, show 6:30. $10, pay what you can. Sober space.</p>
+      </div>
+    </article>
+    <article class="show" data-date="2027-01-17" data-place="The Furnace, Wichita">
+      <img src="img/flyer-jan17.jpg" width="481" height="640" loading="lazy" alt="Flyer: acoustic show at The Furnace, January 17th, in cut-out ransom note letters">
+      <div>
+        <h3><time datetime="2027-01-17">Sunday, January 17</time></h3>
+        <p class="where">The Furnace, 2225 E Central, Wichita</p>
+        <p class="bill">Acoustic show: Aftersong / DEATHBYDABOMB / Uncle Shoes / Joe Simpson / Haley Waughtal</p>
+        <p>Doors 6:00, show 6:30. $5, pay what you can.</p>
+      </div>
+    </article>
+  </div>
+  <p id="no-shows" hidden>Nothing booked right now. New dates go up on <a href="https://www.instagram.com/aftersong.316/">Instagram</a> first.</p>
+  <h3 class="past-title">already happened</h3>
+  <ul id="past">
+    <li><time datetime="2026-12-05">Dec 5, 2026</time> The Furnace, Wichita</li>
+    <li><time datetime="2026-10-17">Oct 17, 2026</time> The skate park, Wichita</li>
+  </ul>
+</section>
+
+<section id="videos" class="videos">
+  <h2>videos</h2>
+  <div class="reels">
+    <a class="reel wide" href="https://www.instagram.com/aftersong.316/reel/DfasQ62vxon/">
+      <img src="img/video-florid.jpg" width="720" height="396" loading="lazy" alt="">
+      <span><b>Florid, live at the skate park</b>Shot by @skateye_</span>
+    </a>
+    <a class="reel" href="https://www.instagram.com/aftersong.316/reel/Dg_KELfv-yS/">
+      <img src="img/video-house.jpg" width="720" height="474" loading="lazy" alt="">
+      <span><b>Live from @kiattography's house</b>Shot by @iamretrop</span>
+    </a>
+    <a class="reel" href="https://www.instagram.com/aftersong.316/reel/DgBjKyOPuG3/">
+      <img class="tall" src="img/video-teaser.jpg" width="392" height="464" loading="lazy" alt="">
+      <span><b>Teaser</b>Mixed, mastered and edited by Mateus</span>
+    </a>
+  </div>
+  <p class="note">Videos open on Instagram.</p>
+</section>
+
+<section id="band" class="band">
+  <img class="figure" src="img/figure.jpg" width="1026" height="1280" loading="lazy" alt="aftersong artwork: a hooded black silhouette on a blown-out photocopy">
+  <div class="band-text">
+    <h2>band</h2>
+    <dl>
+      <div><dt>Mateus</dt><dd>vocals, lead guitar</dd></div>
+      <div><dt>Kia</dt><dd>bass</dd></div>
+      <div><dt>Jade</dt><dd>drums, good hair</dd></div>
+    </dl>
+    <p>aftersong started in the summer of 2026, when three people whose other bands had fizzled out began jamming together. The first name they picked was already taken, so they went looking through books. Nietzsche's <i>Beyond Good and Evil</i> closes with a poem called "Aftersong."</p>
+    <p>They pull from old screamo like Orchid, Saetia and Circle Takes the Square, with bass lines and drumming that wander in from other places. They want to play as much as possible, and tour when they can.</p>
+    <p><a href="https://crblog.org/blog/blogs/introducing/20261225_introducing.html">Read the interview on Circular Reference</a></p>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <img src="img/avatar.jpg" width="150" height="150" loading="lazy" alt="Scribbled band mascot, labeled “Aftersogn”">
+  <div>
+    <h2>dm us for anything</h2>
+    <p>Booking, splits, shows in your town: <a href="https://www.instagram.com/aftersong.316/">@aftersong.316 on Instagram</a></p>
+  </div>
+</footer>
+<script src="shows.js"></script>
+</body>
+</html>

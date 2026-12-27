@@ -1,0 +1,117 @@
+:root {
+  --paper: #d9d9d5;
+  --ink: #0b0a0b;
+  --blood: #8a0d12;
+  --plum: #5d4384;
+  --type: "Special Elite", "Courier New", monospace;
+  --serif: "Times New Roman", Tinos, Times, serif;
+  --gut: clamp(1.1rem, 4vw, 3.5rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--ink); font: 1.2rem/1.5 var(--serif); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--blood); outline-offset: 3px; }
+.shows :focus-visible, .videos :focus-visible { outline-color: #fff; }
+h2 { font: 400 clamp(2.4rem, 6vw, 4.5rem)/1 var(--type); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: -999px; z-index: 5; background: #fff; padding: .6rem 1rem; }
+.skip:focus { left: 0; }
+
+/* photocopier streaks */
+.hero, .band, footer {
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / .035) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, rgb(0 0 0 / .22), transparent 1.2rem, transparent 5rem, rgb(0 0 0 / .1) 5.1rem, transparent 5.6rem),
+    var(--paper);
+}
+
+/* hero: their own layout, wordmark up the spine */
+.hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.25fr) minmax(17rem, 1fr);
+  height: 100svh; min-height: 36rem; max-height: 66rem;
+}
+.wordmark {
+  height: 100%; aspect-ratio: 378 / 1296; margin-left: 1rem;
+  background: var(--ink);
+  -webkit-mask: url(img/wordmark-vertical.png) center / contain no-repeat;
+  mask: url(img/wordmark-vertical.png) center / contain no-repeat;
+}
+.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; min-height: 0; }
+.hero-side { display: flex; flex-direction: column; justify-content: space-between; padding: 1.6rem var(--gut) 2.2rem 2rem; }
+nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; font: 1.1rem var(--type); }
+nav a { padding: .5rem 0; }
+.intro { font: clamp(1.5rem, 2.3vw, 2.3rem)/1.25 var(--type); text-wrap: balance; }
+.next { margin-top: 2rem; padding-top: 1rem; border-top: 5px solid var(--blood); }
+.next-date { font: clamp(1.4rem, 2vw, 1.9rem)/1.25 var(--type); color: var(--blood); }
+
+/* shows: black flyer */
+.shows { color: #ededea; padding: clamp(4rem, 9vw, 7rem) var(--gut); }
+.shows > * { max-width: 70rem; margin-inline: auto; }
+.show { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; margin-top: 3.5rem; }
+.show img { width: 100%; border: 1px solid #3a3a3a; }
+.show h3 { font: 400 clamp(1.8rem, 4vw, 3.1rem)/1.1 var(--type); text-wrap: balance; }
+.show p { margin-top: .9rem; max-width: 36rem; }
+.show .where { font-size: 1.35rem; }
+.show .bill { color: #b9b9b4; }
+#no-shows { margin-top: 2rem; }
+.past-title { font: 400 1.5rem var(--type); margin-top: 5rem; }
+#past { list-style: none; padding: 0; margin-top: .8rem; color: #b9b9b4; }
+#past li { padding: .35rem 0; }
+#past time { display: inline-block; min-width: 8.5rem; }
+
+/* videos: the purple plaid from the house video */
+.videos {
+  color: #fff; padding: clamp(4rem, 9vw, 7rem) var(--gut);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 158px, rgb(235 228 245 / .5) 158px 160px),
+    repeating-linear-gradient(0deg, transparent 0 158px, rgb(235 228 245 / .5) 158px 160px),
+    repeating-linear-gradient(90deg, rgb(8 4 12 / .55) 0 44px, transparent 44px 80px, rgb(8 4 12 / .3) 80px 104px, transparent 104px 160px),
+    repeating-linear-gradient(0deg, rgb(8 4 12 / .55) 0 44px, transparent 44px 80px, rgb(8 4 12 / .3) 80px 104px, transparent 104px 160px),
+    var(--plum);
+}
+.videos > * { max-width: 70rem; margin-inline: auto; }
+.videos h2, .note { width: fit-content; background: var(--ink); padding: .5rem .9rem .2rem; margin-left: max(0px, calc((100% - 70rem) / 2)); }
+.reels { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-block: 1.6rem; }
+.reel { background: var(--ink); text-decoration: none; display: flex; flex-direction: column; }
+.reel.wide { grid-column: 1 / -1; }
+.reel img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.reel.wide img { aspect-ratio: 20 / 11; }
+.reel img.tall { object-fit: contain; }
+.reel span { padding: 1rem 1.1rem 1.1rem; color: #cfcad6; }
+.reel b { display: block; font: 400 1.4rem/1.3 var(--type); color: #fff; }
+.reel:hover b { text-decoration: underline; }
+.note { font-size: 1.05rem; padding: .4rem .9rem; }
+
+/* band */
+.band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.figure { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.band-text { padding: clamp(3rem, 7vw, 6rem) var(--gut); align-self: center; max-width: 42rem; }
+.band-text p { margin-top: 1.2rem; }
+dl { margin: 2rem 0; }
+dl div { padding: .5rem 0; }
+dt { font: 1.7rem/1.2 var(--type); color: var(--blood); }
+dd { margin: 0; }
+
+footer { display: flex; align-items: center; gap: 2rem; padding: 3.5rem var(--gut); border-top: 6px solid var(--ink); }
+footer img { mix-blend-mode: multiply; flex: none; }
+footer h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+footer p { margin-top: .7rem; }
+
+@media (max-width: 800px) {
+  .hero { display: flex; flex-direction: column; height: auto; max-height: none; min-height: 0; }
+  .wordmark {
+    order: 1; width: calc(100% - 2rem); height: auto; aspect-ratio: 1296 / 378; margin: 0 1rem .4rem;
+    -webkit-mask-image: url(img/wordmark.png); mask-image: url(img/wordmark.png);
+  }
+  .hero-photo { order: 2; height: 58svh; object-position: 50% 40%; }
+  .hero-side { display: contents; }
+  nav { order: 0; padding: .6rem 1.1rem 0; justify-content: space-between; }
+  .hero-info { order: 3; padding: 1.6rem 1.1rem 2.4rem; }
+  .show, .band, .reels { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
