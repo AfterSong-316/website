@@ -21,7 +21,7 @@ h2 { font: 400 clamp(2.4rem, 6vw, 4.5rem)/1 var(--type); }
 .skip:focus { left: 0; }
 
 /* photocopier streaks */
-.hero, .band, .contact {
+.hero, .band, .contact, .press-top, .press-about, .press-logos {
   background:
     repeating-linear-gradient(0deg, rgb(0 0 0 / .035) 0 1px, transparent 1px 4px),
     linear-gradient(180deg, rgb(0 0 0 / .22), transparent 1.2rem, transparent 5rem, rgb(0 0 0 / .1) 5.1rem, transparent 5.6rem),
@@ -58,11 +58,12 @@ nav a { padding: .5rem 0; }
 .show p { margin-top: .9rem; max-width: 36rem; }
 .show .where { font-size: 1.35rem; }
 .show .bill { color: #b9b9b4; }
+.calendar a { margin-left: .6rem; white-space: nowrap; }
 #no-shows { margin-top: 2rem; }
 .past-title { font: 400 1.5rem var(--type); margin-top: 5rem; }
-#past { list-style: none; padding: 0; margin-top: .8rem; color: #b9b9b4; }
-#past li { padding: .35rem 0; }
-#past time { display: inline-block; min-width: 8.5rem; }
+.dates, #past { list-style: none; padding: 0; margin-top: .8rem; color: #b9b9b4; }
+.dates li, #past li { padding: .35rem 0; }
+.dates time, #past time { display: inline-block; min-width: 8.5rem; }
 
 /* videos: the purple plaid from the house video */
 .videos {
@@ -121,6 +122,24 @@ blockquote footer { margin-top: .8rem; font-size: 1.25rem; font-style: italic; }
 .contact h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
 .contact p { margin-top: .7rem; }
 
+/* press and booking page */
+.press-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.2rem var(--gut); }
+.press-home img { width: clamp(13rem, 30vw, 20rem); }
+.press-about, .press-logos { padding: clamp(3rem, 7vw, 5.5rem) var(--gut); }
+.press-about > *, .press-logos > * { max-width: 70rem; margin-inline: auto; }
+.press-about h1 { font: 400 clamp(2.4rem, 6vw, 4.5rem)/1 var(--type); }
+.press-about h2 { font-size: 1.7rem; margin-top: 2.5rem; color: var(--blood); }
+.press-about h2 + * { margin-top: .5rem; }
+.press-bio p { margin-top: 1.4rem; max-width: 46rem; font-size: 1.35rem; }
+.press-note { margin-top: 1rem; }
+.logos { list-style: none; padding: 0; margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.logos li { border: 1px solid var(--ink); padding: 1.4rem; }
+.logos .dark { background: var(--ink); color: #f1efea; }
+.logos .dark :focus-visible { outline-color: #fff; }
+.logos img { width: 100%; }
+.logos p { margin-top: 1rem; }
+.logos a { margin-left: .8rem; }
+
 @media (max-width: 800px) {
   .hero { display: flex; flex-direction: column; height: auto; max-height: none; min-height: 0; }
   .wordmark {
@@ -129,9 +148,10 @@ blockquote footer { margin-top: .8rem; font-size: 1.25rem; font-style: italic; }
   }
   .hero-photo { order: 2; height: 58svh; object-position: 50% 40%; }
   .hero-side { display: contents; }
-  nav { order: 0; padding: .6rem 1.1rem 0; justify-content: space-between; }
+  nav { order: 0; padding: .6rem 1.1rem 0; justify-content: space-between; column-gap: .6rem; }
+  .press-top nav { padding: 0; width: 100%; }
   .hero-info { order: 3; padding: 1.6rem 1.1rem 2.4rem; }
-  .show, .band, .reels, .lists { grid-template-columns: 1fr; }
+  .show, .band, .reels, .lists, .logos { grid-template-columns: 1fr; }
   .contact { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

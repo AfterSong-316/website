@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { imageSize } from 'image-size';
 import { marked } from 'marked';
+import { googleLink, icsFile } from './calendar.js';
 
 // Where the site lives. Link previews and Google need full addresses.
 export const SITE = 'https://aftersong-316.github.io/website/';
@@ -14,6 +15,15 @@ const TEXT = /\.(md|txt)$/i;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inline = (s) => marked.parseInline(s.trim());
 const blocks = (s) => marked.parse(s).trim();
+// Markdown as plain words, for calendars and Google.
+const plain = (s) => s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '').replace(/[*_]{1,3}(\S(?:.*?\S)?)[*_]{1,3}/g, '$1').trim();
+
+// Logos offered on the press page, from brand/.
+const LOGOS = [
+  { name: 'black', file: 'flourish-black' },
+  { name: 'white', file: 'flourish-white', dark: true },
+  { name: 'red', file: 'flourish-red' },
+];
 
 // "name: value" lines between two --- lines, then the text. Only the first colon
 // on a line counts, so values can contain colons and never need quotes.
@@ -79,7 +89,7 @@ function googleEvent(s, photo) {
       name: s.venue,
       address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: s.city, addressRegion: s.state },
     },
-    description: [s.bands, s.body].filter(Boolean).join('. ').replace(/\s+/g, ' ') || undefined,
+    description: plain([s.bands, s.body].filter(Boolean).join('. ')).replace(/\s+/g, ' ') || undefined,
     image: photo ? [photo] : undefined,
     performer: { '@type': 'MusicGroup', name: 'aftersong', url: SITE },
     url: `${SITE}#shows`,
@@ -90,6 +100,7 @@ const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/
 
 const formatDate = (iso, options) => new Date(`${iso}T00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
 
+// Returns the text for every {{slot}}, and extra files to publish beside the pages.
 export function render(root, now = today()) {
   const dir = path.join(root, 'content');
 
@@ -122,6 +133,7 @@ export function render(root, now = today()) {
   const home = read('home.md', { required: ['browser title', 'search description', 'picture', 'picture description', 'share picture', 'share picture description', 'when no shows are booked'] });
   const band = read('band.md', { required: ['picture', 'picture description'] });
   const words = read('words.md', { optional: ['source'] });
+  const press = read('press.md', { required: ['title', 'search description'] });
   const contact = read('contact.md', { required: ['title', 'picture', 'picture description'] });
 
   const shows = readFolder('shows', {
@@ -136,6 +148,41 @@ export function render(root, now = today()) {
   const share = picture('images', home['share picture'], home['share picture description'], home.file);
   const [, shareWidth, shareHeight] = share.match(/width="(\d+)" height="(\d+)"/);
 
+  // Files published next to the pages, by address: calendar files and logos.
+  const files = {};
+  const calendar = (s, day) => {
+    if (s.date < now) return '';
+    const id = path.parse(s.file).name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || s.date;
+    let name = `calendar/${id}.ics`;
+    for (let n = 2; files[name]; n++) name = `calendar/${id}-${n}.ics`;
+    const show = {
+      date: s.date,
+      time: parseTime(s.body, 'doors') ?? parseTime(s.body, 'show'),
+      title: `aftersong at ${s.venue}`,
+      place: [s.venue, s.address, s.city, s.state].filter(Boolean).join(', '),
+      text: plain([s.bands, s.body].filter(Boolean).join('\n\n')),
+      url: `${SITE}#shows`,
+    };
+    files[name] = icsFile(show, path.parse(name).name);
+    return `<p class="calendar">Add to calendar:
+          <a href="${name}" aria-label="Apple or Outlook calendar, ${day}">Apple / Outlook</a>
+          <a href="${esc(googleLink(show))}" aria-label="Google calendar, ${day}">Google</a></p>`;
+  };
+
+  const history = shows.toReversed().map((s) =>
+    `<li><time datetime="${s.date}">${formatDate(s.date, { month: 'short', day: 'numeric', year: 'numeric' })}</time> ${esc([s.venue, s.city].filter(Boolean).join(', '))}</li>`).join('\n');
+
+  const logos = LOGOS.map(({ name, file, dark }) => {
+    const links = ['png', 'svg'].map((type) => {
+      const address = `logos/aftersong-logo-${name}.${type}`;
+      files[address] = fs.readFileSync(path.join(root, 'brand', `${file}.${type}`));
+      return `<a href="../${address}" download aria-label="Download the ${name} logo, ${type.toUpperCase()}">${type.toUpperCase()}</a>`;
+    });
+    return `<li${dark ? ' class="dark"' : ''}><img src="/brand/${file}.svg" width="488" height="163" loading="lazy" alt="aftersong logo in ${name}"><p>${name} ${links.join(' ')}</p></li>`;
+  }).join('\n');
+
+  const [pressBio, ...pressSections] = press.body.split(/^##[ \t]+/m);
+
   const showHtml = shows.map((s) => {
     const day = formatDate(s.date, { weekday: 'long', month: 'long', day: 'numeric' });
     const place = [s.venue, s.city].filter(Boolean).join(', ');
@@ -147,6 +194,7 @@ export function render(root, now = today()) {
         <p class="where">${esc([s.venue, s.address, s.city].filter(Boolean).join(', '))}</p>
         ${s.bands ? `<p class="bill">${inline(s.bands)}</p>` : ''}
         ${blocks(s.body)}
+        ${calendar(s, day)}
       </div>
     </article>`;
   }).join('\n');
@@ -177,7 +225,7 @@ export function render(root, now = today()) {
     return `<div><h3>${inline(heading)}</h3>${blocks(rest.join('\n'))}</div>`;
   }).join('\n');
 
-  return {
+  const slots = {
     'browser-title': esc(home['browser title']),
     'search-description': esc(home['search description']),
     'tagline-text': esc(home.body),
@@ -202,7 +250,17 @@ export function render(root, now = today()) {
     'contact-photo': picture('images', contact.picture, contact['picture description'], contact.file, { width: 150, height: 150, loading: 'lazy' }),
     'contact-title': esc(contact.title),
     contact: blocks(contact.body),
+    'press-title': esc(press.title),
+    'press-description': esc(press['search description']),
+    'press-bio': blocks(pressBio),
+    'press-sections': pressSections.map((section) => {
+      const [heading, ...rest] = section.split('\n');
+      return `<h2>${inline(heading)}</h2>${blocks(rest.join('\n'))}`;
+    }).join('\n'),
+    'show-history': history,
+    logos,
   };
+  return { slots, files };
 }
 
 export function content() {
@@ -215,21 +273,35 @@ export function content() {
       server.watcher.on('all', (_, file) => {
         if (path.resolve(file).startsWith(dir + path.sep)) server.ws.send({ type: 'full-reload' });
       });
+      // The build writes these files out; locally they are made on request.
+      server.middlewares.use((req, res, next) => {
+        const name = req.url.split('?')[0].slice(1);
+        if (!/^(calendar|logos)\//.test(name)) return next();
+        const { files } = render(root);
+        if (!files[name]) return next();
+        const types = { '.ics': 'text/calendar; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
+        res.setHeader('Content-Type', types[path.extname(name)]);
+        res.end(files[name]);
+      });
     },
     // A picture Vite didn't pick up would be broken on the live site, so stop instead.
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
-        const missed = String(bundle['index.html']?.source).match(/(?:src|href|content)="(\/content\/[^"]*)"/);
-        if (missed) this.error(`the picture ${missed[1]} was not published. Try a simpler file name`);
+        for (const [name, page] of Object.entries(bundle)) {
+          if (!name.endsWith('.html')) continue;
+          const missed = String(page.source).match(/(?:src|href|content)="(\/(?:content|brand|img)\/[^"]*)"/);
+          if (missed) this.error(`the picture ${missed[1]} was not published. Try a simpler file name`);
+        }
+        for (const [fileName, source] of Object.entries(render(root).files)) this.emitFile({ type: 'asset', fileName, source });
       },
     },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const slots = render(root);
+        const { slots } = render(root);
         return html.replace(/\{\{([\w-]+)\}\}/g, (_, name) => {
-          if (!(name in slots)) throw new Error(`index.html: unknown slot {{${name}}}`);
+          if (!(name in slots)) throw new Error(`unknown slot {{${name}}}`);
           return slots[name];
         });
       },
@@ -251,7 +323,7 @@ export function content() {
           return address;
         };
         return html
-          .replace(/(<meta property="og:image" content=")[^"]*/, (_, open) => open + full(render(root)['share-picture'].replace(/&amp;/g, '&')))
+          .replace(/(<meta property="og:image" content=")[^"]*/, (_, open) => open + full(render(root).slots['share-picture'].replace(/&amp;/g, '&')))
           .replace(/(<script type="application\/ld\+json">)(.*?)(<\/script>)/s, (_, open, json, close) => {
             const events = JSON.parse(json);
             for (const event of events) {

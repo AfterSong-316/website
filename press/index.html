@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{press-title}} | aftersong.</title>
+<meta name="description" content="{{press-description}}">
+<meta property="og:title" content="aftersong. | {{press-title}}">
+<meta property="og:description" content="{{press-description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{site}}press/">
+<meta property="og:image" content="{{share-picture}}">
+<meta property="og:image:width" content="{{share-width}}">
+<meta property="og:image:height" content="{{share-height}}">
+<meta property="og:image:alt" content="{{share-description}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d9d9d5">
+<link rel="icon" href="/content/images/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="press-top">
+  <a class="press-home" href="../"><img src="/img/wordmark.svg" width="488" height="163" alt="aftersong. home page"></a>
+  <nav aria-label="On this page">
+    <a href="#videos">videos</a>
+    <a href="#shows">shows</a>
+    <a href="#logos">logos</a>
+    <a href="#contact">contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="press-about">
+  <h1>{{press-title}}</h1>
+  <div class="press-bio">{{press-bio}}</div>
+  {{press-sections}}
+</section>
+
+<section id="videos" class="videos">
+  <h2>videos</h2>
+  <div class="reels">
+    {{videos}}
+  </div>
+  <p class="note">Videos open on Instagram.</p>
+</section>
+
+<section id="shows" class="shows">
+  <h2>shows</h2>
+  <p class="press-note">Everything played and booked, newest first.</p>
+  <ul class="dates">
+    {{show-history}}
+  </ul>
+</section>
+
+<section id="logos" class="press-logos">
+  <h2>logos</h2>
+  <p class="press-note">PNG for posts and flyers, SVG for print. Both have see-through backgrounds.</p>
+  <ul class="logos">
+    {{logos}}
+  </ul>
+</section>
+</main>
+
+<footer id="contact" class="contact">
+  {{contact-photo}}
+  <div>
+    <h2>{{contact-title}}</h2>
+    {{contact}}
+  </div>
+</footer>
+</body>
+</html>

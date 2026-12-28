@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { googleLink, icsFile } from './calendar.js';
 import { parse, parseDate, parseTime, render } from './content.js';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -12,6 +13,7 @@ function renderWith(files) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aftersong-'));
   try {
     fs.cpSync(path.join(root, 'content'), path.join(tmp, 'content'), { recursive: true });
+    fs.cpSync(path.join(root, 'brand'), path.join(tmp, 'brand'), { recursive: true });
     for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(tmp, 'content/shows', name), text);
     return render(tmp, '2027-01-16');
   } finally {
@@ -20,7 +22,7 @@ function renderWith(files) {
 }
 
 test('the real content renders', () => {
-  for (const [name, html] of Object.entries(render(root))) assert.doesNotMatch(html, /undefined|NaN/, name);
+  for (const [name, html] of Object.entries(render(root).slots)) assert.doesNotMatch(html, /undefined|NaN/, name);
 });
 
 test('values can contain colons, and Windows files work', () => {
@@ -37,13 +39,13 @@ test('dates can be written several ways', () => {
 });
 
 test('a dropped-in document becomes a show, without a flyer too', () => {
-  const { shows } = renderWith({ 'new one.md': '---\ndate: 2099-03-01\nvenue: Tom & Jo\'s\n---' });
+  const { shows } = renderWith({ 'new one.md': '---\ndate: 2099-03-01\nvenue: Tom & Jo\'s\n---' }).slots;
   assert.match(shows, /class="show no-flyer" data-date="2099-03-01" data-place="Tom &amp; Jo's"/);
   assert.match(shows, /Sunday, March 1</);
 });
 
 test('drafts are skipped', () => {
-  assert.doesNotMatch(renderWith({ '_draft.md': 'anything' }).shows, /anything/);
+  assert.doesNotMatch(renderWith({ '_draft.md': 'anything' }).slots.shows, /anything/);
 });
 
 test('mistakes name the file and the problem', () => {
@@ -70,9 +72,38 @@ test('Google gets upcoming shows that have an address', () => {
   const html = renderWith({
     'a.md': '---\ndate: 2099-03-01\nvenue: X\naddress: 1 Main\ncity: Tulsa\nstate: OK\n---\n</script><b>hi',
     'b.md': '---\ndate: 2099-03-02\nvenue: No Address\n---',
-  })['google-shows'];
+  }).slots['google-shows'];
   assert.equal(html.match(/<\/script>/g).length, 1);
   const events = JSON.parse(html.replace(/^<script[^>]*>|<\/script>$/g, ''));
   assert.deepEqual(events.map((e) => e.startDate), ['2027-01-17T18:30:00', '2099-03-01']);
   assert.equal(events[1].location.address.addressRegion, 'OK');
+});
+
+const show = { date: '2027-12-31', time: '22:30', title: 'aftersong at Tom, Dick; Jo', place: 'X, Tulsa', text: 'One\nTwo \u00e9'.padEnd(200, '\u00e9'), url: 'https://example.com/#shows' };
+
+test('calendar files follow the format', () => {
+  const ics = icsFile(show, 'nye');
+  assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
+  assert.ok(ics.split('\r\n').every((line) => Buffer.byteLength(line) <= 75));
+  assert.doesNotMatch(ics.replaceAll('\r\n', ''), /[\r\n]/);
+  const lines = ics.replaceAll('\r\n ', '').split('\r\n');
+  assert.ok(lines.includes('DTSTART:20271231T223000'));
+  assert.ok(lines.includes('DTEND:20280101T013000'));
+  assert.ok(lines.includes('SUMMARY:aftersong at Tom\\, Dick\\; Jo'));
+  assert.ok(lines.includes(`DESCRIPTION:${show.text.replace('\n', '\\n')}`));
+});
+
+test('a show without a time is an all-day entry', () => {
+  const ics = icsFile({ ...show, time: undefined }, 'nye');
+  assert.match(ics, /DTSTART;VALUE=DATE:20271231\r\nDTEND;VALUE=DATE:20280101\r\n/);
+  assert.equal(new URL(googleLink({ ...show, time: undefined })).searchParams.get('dates'), '20271231/20280101');
+});
+
+test('only upcoming shows get calendar files, each its own', () => {
+  const doc = '---\ndate: 2099-03-01\nvenue: X\n---\nShow 7:00 with [friends](https://example.com)';
+  const { slots, files } = renderWith({ 'My Show.md': doc, 'my-show.txt': doc });
+  const names = Object.keys(files).filter((name) => name.endsWith('.ics'));
+  assert.deepEqual(names.sort(), ['calendar/2027-01-17-furnace-acoustic.ics', 'calendar/my-show-2.ics', 'calendar/my-show.ics']);
+  for (const name of names) assert.ok(slots.shows.includes(`href="${name}"`), name);
+  assert.match(files['calendar/my-show.ics'], /DTSTART:20990301T190000[\s\S]*DESCRIPTION:Show 7:00 with friends\r\n/);
 });

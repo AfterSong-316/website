@@ -14,6 +14,8 @@ npm run build    # writes the finished site to dist/
 ```
 
 - `content/` holds the words and pictures. `build/content.js` turns them into HTML and fills the `{{slots}}` in `index.html`.
+- `press/index.html` is the press and booking page, at `/press/`. Its logo downloads come from `brand/`.
+- `build/calendar.js` makes the calendar file and Google Calendar link for each show.
 - `shows.js` runs in the browser: it moves finished shows to "already happened" and puts the next one in the header, so the site doesn't need a rebuild after each show.
 - If the site moves to its own domain, change `SITE` at the top of `build/content.js`. Link previews and the show details for Google use it.
 - `.github/workflows/publish.yml` tests, builds and publishes to GitHub Pages on every push to `main`. The repository's Pages source must be set to **GitHub Actions**.

@@ -31,6 +31,8 @@ Only `date` and `venue` are required. Delete any other line you don't need.
 
 The site sorts shows by date, works out the day of the week, puts the next one at the top of the page, and moves each one to "already happened" the day after. Leave old documents where they are, because they make up that list. To cancel a show, delete its document.
 
+**Calendar links:** each upcoming show gets "Add to calendar" links by itself. The calendar entry starts at doors and lasts 3 hours, because we don't write down when shows end. Without a time in your text it becomes an all-day entry.
+
 **Google:** upcoming shows with an `address` and `city` are also described to Google, which may list them in search. It reads the times from your text, so write them like "Doors 6:00, show 6:30". Times count as evening unless you write am.
 
 ## Change something else
@@ -44,6 +46,7 @@ Open the file, click the pencil, edit, then **Commit changes**.
 | Members and the band's story | [band.md](band.md) |
 | Quotes, influences, local favorites, shoutouts | [words.md](words.md) |
 | The contact section at the bottom | [contact.md](contact.md) |
+| The press and booking page: bio and press links | [press.md](press.md). Its videos, shows and contact details come from the other files. |
 | Videos | [videos](videos): one document each, in file name order. The first one is shown largest. |
 
 Pictures for `home.md`, `band.md` and `contact.md` go in [images](images). Video pictures go in [videos](videos).
