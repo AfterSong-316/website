@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { parse, parseDate, render } from './content.js';
+import { parse, parseDate, parseTime, render } from './content.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 
@@ -13,7 +13,7 @@ function renderWith(files) {
   try {
     fs.cpSync(path.join(root, 'content'), path.join(tmp, 'content'), { recursive: true });
     for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(tmp, 'content/shows', name), text);
-    return render(tmp);
+    return render(tmp, '2027-01-16');
   } finally {
     fs.rmSync(tmp, { recursive: true });
   }
@@ -54,4 +54,25 @@ test('mistakes name the file and the problem', () => {
   assert.throws(() => renderWith({ 'a.md': 'just text' }), /a\.md: the details at the top/);
   assert.throws(() => renderWith({ 'a.md': show('flyer: b#1.jpg'), 'b#1.jpg': 'x' }), /a\.md: rename the picture/);
   assert.throws(() => renderWith({ 'a.docx': 'x' }), /a\.docx: this kind of file/);
+});
+
+test('show times are read from the text', () => {
+  const text = 'Doors 6:00, show 6:30. $10, pay what you can.';
+  assert.equal(parseTime(text, 'doors'), '18:00');
+  assert.equal(parseTime(text, 'show'), '18:30');
+  assert.equal(parseTime('Show at 11am', 'show'), '11:00');
+  assert.equal(parseTime('Show: 12 pm', 'show'), '12:00');
+  assert.equal(parseTime('Show 7 p.m.', 'show'), '19:00');
+  for (const t of ['A show 2027 style', 'show 1/15', 'Doors open late', 'show 18:30']) assert.equal(parseTime(t, 'show'), undefined, t);
+});
+
+test('Google gets upcoming shows that have an address', () => {
+  const html = renderWith({
+    'a.md': '---\ndate: 2099-03-01\nvenue: X\naddress: 1 Main\ncity: Tulsa\nstate: OK\n---\n</script><b>hi',
+    'b.md': '---\ndate: 2099-03-02\nvenue: No Address\n---',
+  })['google-shows'];
+  assert.equal(html.match(/<\/script>/g).length, 1);
+  const events = JSON.parse(html.replace(/^<script[^>]*>|<\/script>$/g, ''));
+  assert.deepEqual(events.map((e) => e.startDate), ['2027-01-17T18:30:00', '2099-03-01']);
+  assert.equal(events[1].location.address.addressRegion, 'OK');
 });

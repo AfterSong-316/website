@@ -14,6 +14,7 @@ Everything you read on the site lives in this folder. You can change it all on g
    venue: The Furnace
    address: 2225 E Central
    city: Wichita
+   state: KS
    bands: Aftersong / Another Band / Another Band
    flyer: 2027-02-20-furnace.jpg
    flyer description: Flyer: a few words about what it looks like
@@ -30,6 +31,8 @@ Only `date` and `venue` are required. Delete any other line you don't need.
 
 The site sorts shows by date, works out the day of the week, puts the next one at the top of the page, and moves each one to "already happened" the day after. Leave old documents where they are, because they make up that list. To cancel a show, delete its document.
 
+**Google:** upcoming shows with an `address` and `city` are also described to Google, which may list them in search. It reads the times from your text, so write them like "Doors 6:00, show 6:30". Times count as evening unless you write am.
+
 ## Change something else
 
 Open the file, click the pencil, edit, then **Commit changes**.
@@ -37,6 +40,7 @@ Open the file, click the pencil, edit, then **Commit changes**.
 | To change | Edit |
 | --- | --- |
 | The line about the band and the big photo at the top, or the "nothing booked" message | [home.md](home.md) |
+| The picture people see when the link is shared (1200 by 630 works best) | [home.md](home.md) |
 | Members and the band's story | [band.md](band.md) |
 | Quotes, influences, local favorites, shoutouts | [words.md](words.md) |
 | The contact section at the bottom | [contact.md](contact.md) |

@@ -5,6 +5,9 @@ import path from 'node:path';
 import { imageSize } from 'image-size';
 import { marked } from 'marked';
 
+// Where the site lives. Link previews and Google need full addresses.
+export const SITE = 'https://aftersong-316.github.io/website/';
+
 const PICTURE = /\.(jpe?g|png|webp|gif|avif)$/i;
 const TEXT = /\.(md|txt)$/i;
 
@@ -49,9 +52,45 @@ export function parseDate(value, file) {
   return date.toISOString().slice(0, 10);
 }
 
+// Finds "show 6:30" or "doors at 7pm" in a show's text. Evening unless it says am.
+// Returns 18:30, or nothing if no time is written.
+export function parseTime(text, word) {
+  const match = text.match(new RegExp(`\\b${word}:?\\s+(?:at\\s+)?(\\d{1,2})(?::([0-5]\\d))?(?![\\d:/])\\s*([ap])?\\.?(?:m\\b)?`, 'i'));
+  if (!match || match[1] < 1 || match[1] > 12) return undefined;
+  const hour = (match[1] % 12) + (match[3]?.toLowerCase() === 'a' ? 0 : 12);
+  return `${String(hour).padStart(2, '0')}:${match[2] ?? '00'}`;
+}
+
+// The show in the form Google reads. Google needs an address, so shows without
+// one are left out. Times carry no zone: Google then uses the venue's own.
+function googleEvent(s, photo) {
+  if (!s.address || !s.city) return null;
+  const at = (time) => (time ? `${s.date}T${time}:00` : undefined);
+  const doors = at(parseTime(s.body, 'doors'));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MusicEvent',
+    name: `aftersong at ${s.venue}`,
+    startDate: at(parseTime(s.body, 'show')) ?? doors ?? s.date,
+    doorTime: doors,
+    eventStatus: 'https://schema.org/EventScheduled',
+    location: {
+      '@type': 'Place',
+      name: s.venue,
+      address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: s.city, addressRegion: s.state },
+    },
+    description: [s.bands, s.body].filter(Boolean).join('. ').replace(/\s+/g, ' ') || undefined,
+    image: photo ? [photo] : undefined,
+    performer: { '@type': 'MusicGroup', name: 'aftersong', url: SITE },
+    url: `${SITE}#shows`,
+  };
+}
+
+const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+
 const formatDate = (iso, options) => new Date(`${iso}T00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
 
-export function render(root) {
+export function render(root, now = today()) {
   const dir = path.join(root, 'content');
 
   const read = (name, fields) => parse(fs.readFileSync(path.join(dir, name), 'utf8'), `content/${name}`, fields);
@@ -78,18 +117,25 @@ export function render(root) {
     return `<img ${Object.entries(all).map(([k, v]) => `${k}="${esc(String(v))}"`).join(' ')}>`;
   };
 
-  const home = read('home.md', { required: ['browser title', 'search description', 'picture', 'picture description', 'when no shows are booked'] });
+  const srcOf = (img) => img.match(/src="([^"]*)"/)[1].replace(/&amp;/g, '&');
+
+  const home = read('home.md', { required: ['browser title', 'search description', 'picture', 'picture description', 'share picture', 'share picture description', 'when no shows are booked'] });
   const band = read('band.md', { required: ['picture', 'picture description'] });
   const words = read('words.md', { optional: ['source'] });
   const contact = read('contact.md', { required: ['title', 'picture', 'picture description'] });
 
   const shows = readFolder('shows', {
     required: ['date', 'venue'],
-    optional: ['address', 'city', 'bands', 'flyer', 'flyer description'],
+    optional: ['address', 'city', 'state', 'bands', 'flyer', 'flyer description'],
   }).map((s) => ({ ...s, date: parseDate(s.date, s.file) })).sort((a, b) => a.date.localeCompare(b.date));
 
   // All shows are written out as upcoming; shows.js moves finished ones to the
   // past list in the visitor's browser, so nobody has to rebuild after a show.
+  const events = shows.filter((s) => s.date >= now)
+    .map((s) => googleEvent(s, s.flyer && srcOf(picture('shows', s.flyer, '', s.file)))).filter(Boolean);
+  const share = picture('images', home['share picture'], home['share picture description'], home.file);
+  const [, shareWidth, shareHeight] = share.match(/width="(\d+)" height="(\d+)"/);
+
   const showHtml = shows.map((s) => {
     const day = formatDate(s.date, { weekday: 'long', month: 'long', day: 'numeric' });
     const place = [s.venue, s.city].filter(Boolean).join(', ');
@@ -135,6 +181,13 @@ export function render(root) {
     'browser-title': esc(home['browser title']),
     'search-description': esc(home['search description']),
     'tagline-text': esc(home.body),
+    'share-picture': esc(srcOf(share)),
+    'share-width': shareWidth,
+    'share-height': shareHeight,
+    'share-description': esc(home['share picture description']),
+    site: SITE,
+    // < is escaped so nothing in a show's text can end the script early
+    'google-shows': events.length ? `<script type="application/ld+json">${JSON.stringify(events).replace(/</g, '\\u003c')}</script>` : '',
     'hero-photo': picture('images', home.picture, home['picture description'], home.file, { class: 'hero-photo' }),
     tagline: inline(home.body),
     shows: showHtml,
@@ -154,7 +207,7 @@ export function render(root) {
 
 export function content() {
   let root;
-  return {
+  return [{
     name: 'aftersong-content',
     configResolved(config) { root = config.root; },
     configureServer(server) {
@@ -167,7 +220,7 @@ export function content() {
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
-        const missed = String(bundle['index.html']?.source).match(/(?:src|href)="(\/content\/[^"]*)"/);
+        const missed = String(bundle['index.html']?.source).match(/(?:src|href|content)="(\/content\/[^"]*)"/);
         if (missed) this.error(`the picture ${missed[1]} was not published. Try a simpler file name`);
       },
     },
@@ -181,5 +234,33 @@ export function content() {
         });
       },
     },
-  };
+  }, {
+    // Link previews and Google need full addresses, with the published picture names.
+    name: 'aftersong-full-addresses',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        if (!bundle) return html;
+        const published = {};
+        for (const file of Object.values(bundle)) {
+          for (const from of file.originalFileNames ?? []) published[`/${from}`] = SITE + encodeURI(file.fileName);
+        }
+        const full = (src) => {
+          const address = published[decodeURI(src)];
+          if (!address) throw new Error(`the picture ${src} was not published`);
+          return address;
+        };
+        return html
+          .replace(/(<meta property="og:image" content=")[^"]*/, (_, open) => open + full(render(root)['share-picture'].replace(/&amp;/g, '&')))
+          .replace(/(<script type="application\/ld\+json">)(.*?)(<\/script>)/s, (_, open, json, close) => {
+            const events = JSON.parse(json);
+            for (const event of events) {
+              if (!event.image) continue;
+              event.image = [full(event.image[0])];
+            }
+            return open + JSON.stringify(events).replace(/</g, '\\u003c') + close;
+          });
+      },
+    },
+  }];
 }
