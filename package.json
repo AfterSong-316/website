@@ -1,0 +1,19 @@
+{
+  "name": "aftersong-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "image-size": "^2.4.0",
+    "marked": "^18.4.4",
+    "vite": "^8.4.6"
+  }
+}

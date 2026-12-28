@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "aftersong",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8080", "--bind", "127.0.0.1"],
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "8080", "--strictPort"],
       "port": 8080
     }
   ]

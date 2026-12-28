@@ -52,6 +52,7 @@ nav a { padding: .5rem 0; }
 .shows { color: #ededea; padding: clamp(4rem, 9vw, 7rem) var(--gut); }
 .shows > * { max-width: 70rem; margin-inline: auto; }
 .show { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; margin-top: 3.5rem; }
+.show.no-flyer { grid-template-columns: 1fr; }
 .show img { width: 100%; border: 1px solid #3a3a3a; }
 .show h3 { font: 400 clamp(1.8rem, 4vw, 3.1rem)/1.1 var(--type); text-wrap: balance; }
 .show p { margin-top: .9rem; max-width: 36rem; }

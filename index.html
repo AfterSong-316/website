@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>aftersong. | emo/skramz from Wichita, Kansas</title>
-<meta name="description" content="aftersong is a three-piece emo/skramz band from Wichita, Kansas. Upcoming shows, live videos and how to reach the band.">
+<title>{{browser-title}}</title>
+<meta name="description" content="{{search-description}}">
 <meta property="og:title" content="aftersong.">
-<meta property="og:description" content="Three-piece emo/skramz band from Wichita, Kansas.">
+<meta property="og:description" content="{{tagline-text}}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#d9d9d5">
-<link rel="icon" href="img/avatar.jpg">
+<link rel="icon" href="/content/images/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#shows">Skip to shows</a>
 
 <header class="hero">
   <h1 class="wordmark"><span class="sr">aftersong.</span></h1>
-  <img class="hero-photo" src="img/photo-live.jpg" width="690" height="1280" alt="The band screaming into microphones at The Furnace, printed as a red halftone with trailing ghost images">
+  {{hero-photo}}
   <div class="hero-side">
     <nav aria-label="Main">
       <a href="#shows">shows</a>
@@ -29,7 +29,7 @@
       <a href="#contact">contact</a>
     </nav>
     <div class="hero-info">
-      <p class="intro">Three-piece emo/skramz band from Wichita, Kansas.</p>
+      <p class="intro">{{tagline}}</p>
       <div class="next" id="next-show" hidden>
         <p>next show</p>
         <p class="next-date"></p>
@@ -43,115 +43,51 @@
 <main>
 <section id="shows" class="shows">
   <h2>shows</h2>
-  <!-- To add a show: copy an <article>, change data-date (YYYY-MM-DD) and the details.
-       The page moves it to "already happened" by itself the day after. -->
+  <!-- Shows come from content/shows, one document each. -->
   <div id="upcoming">
-    <article class="show" data-date="2027-01-15" data-place="The Furnace, Wichita">
-      <img src="img/flyer-jan15.jpg" width="511" height="640" loading="lazy" alt="Flyer: an experimental, noisy night at The Furnace, January 15th, 2027">
-      <div>
-        <h3><time datetime="2027-01-15">Friday, January 15</time></h3>
-        <p class="where">The Furnace, 2225 E Central, Wichita</p>
-        <p class="bill">Aftersong / Mizerin / Cruel Autopsy / Don't Die I Miss You / This Is More Than a Place / Badger n' Coyote / secret set</p>
-        <p>Doors 6:00, show 6:30. $10, pay what you can. Sober space.</p>
-      </div>
-    </article>
-    <article class="show" data-date="2027-01-17" data-place="The Furnace, Wichita">
-      <img src="img/flyer-jan17.jpg" width="481" height="640" loading="lazy" alt="Flyer: acoustic show at The Furnace, January 17th, in cut-out ransom note letters">
-      <div>
-        <h3><time datetime="2027-01-17">Sunday, January 17</time></h3>
-        <p class="where">The Furnace, 2225 E Central, Wichita</p>
-        <p class="bill">Acoustic show: Aftersong / DEATHBYDABOMB / Uncle Shoes / Joe Simpson / Haley Waughtal</p>
-        <p>Doors 6:00, show 6:30. $5, pay what you can.</p>
-      </div>
-    </article>
+    {{shows}}
   </div>
-  <p id="no-shows" hidden>Nothing booked right now. New dates go up on <a href="https://www.instagram.com/aftersong.316/">Instagram</a> first.</p>
+  <p id="no-shows" hidden>{{no-shows}}</p>
   <h3 class="past-title">already happened</h3>
-  <ul id="past">
-    <li><time datetime="2026-12-05">Dec 5, 2026</time> The Furnace, Wichita</li>
-    <li><time datetime="2026-10-17">Oct 17, 2026</time> The skate park, Wichita</li>
-  </ul>
+  <ul id="past"></ul>
 </section>
 
 <section id="videos" class="videos">
   <h2>videos</h2>
   <div class="reels">
-    <a class="reel wide" href="https://www.instagram.com/aftersong.316/reel/DfasQ62vxon/">
-      <img src="img/video-florid.jpg" width="720" height="396" loading="lazy" alt="">
-      <span><b>Florid, live at the skate park</b>Shot by @skateye_</span>
-    </a>
-    <a class="reel" href="https://www.instagram.com/aftersong.316/reel/Dg_KELfv-yS/">
-      <img src="img/video-house.jpg" width="720" height="474" loading="lazy" alt="">
-      <span><b>Live from @kiattography's house</b>Shot by @iamretrop</span>
-    </a>
-    <a class="reel" href="https://www.instagram.com/aftersong.316/reel/DgBjKyOPuG3/">
-      <img class="tall" src="img/video-teaser.jpg" width="392" height="464" loading="lazy" alt="">
-      <span><b>Teaser</b>Mixed, mastered and edited by Mateus</span>
-    </a>
+    {{videos}}
   </div>
   <p class="note">Videos open on Instagram.</p>
 </section>
 
 <section id="band" class="band">
-  <img class="figure" src="img/figure.jpg" width="1026" height="1280" loading="lazy" alt="aftersong artwork: a hooded black silhouette on a blown-out photocopy">
+  {{band-photo}}
   <div class="band-text">
     <h2>band</h2>
-    <dl>
-      <div><dt>Mateus</dt><dd>vocals, lead guitar</dd></div>
-      <div><dt>Kia</dt><dd>bass</dd></div>
-      <div><dt>Jade</dt><dd>drums, good hair</dd></div>
-    </dl>
-    <p>aftersong came together in late July and early August of 2026. All three had been in other bands, most of which didn't go anywhere, and they still wanted to make music. They started jamming and it clicked.</p>
-    <p>The first name was Lawliet, after L in <i>Death Note</i>, but somebody already had it. So they opened up some books and landed on the poem that closes Nietzsche's <i>Beyond Good and Evil</i>: "Aftersong."</p>
-    <p>What's next: as many shows as possible, a tour if they can swing it, and maybe a split EP with youwouldhavelovedthem.</p>
+    {{members}}
+    {{story}}
   </div>
 </section>
 
 <section id="words" class="words">
   <h2>in their words</h2>
   <div class="quotes">
-    <blockquote>
-      <p>I think the most unique thing is who we are outside of the band.</p>
-      <footer>Jade</footer>
-    </blockquote>
-    <blockquote>
-      <p>I don't really see a lot of bands with our kind of vocal style and writing style come up that often (but the ones that do are amazing ofc)</p>
-      <footer>Mateus</footer>
-    </blockquote>
-    <blockquote>
-      <p>Mateus and Kia drive me to practice as much as I do, they deserve my absolute best.</p>
-      <footer>Jade</footer>
-    </blockquote>
+    {{quotes}}
   </div>
   <div class="lists">
-    <div>
-      <h3>Mateus takes from</h3>
-      <p>Orchid, I Hate Myself, Departmefrombearisland, First Day Back, Oakwood, early Septemberistheonly<wbr>timeidontthinkofyou, Circle Takes the Square, Saetia, The Spirit of Versailles</p>
-    </div>
-    <div>
-      <h3>Jade takes from</h3>
-      <p>Versera, bulletsbetweentongues, King Gizzard</p>
-    </div>
-    <div>
-      <h3>local favorites</h3>
-      <p>Yours Faithfully, Lewellen / Barber / Harbingers / Our Last Memory / Jesters in Bronze / Barnshed / Gaslight / Restrict / Clawed Out</p>
-    </div>
-    <div>
-      <h3>shoutouts</h3>
-      <p>youwouldhavelovedthem, Cameron for offering to help them record, and Ethan and Winnie for being great venue hosts and great people</p>
-    </div>
+    {{lists}}
   </div>
-  <p class="source">From an interview by JSIMP. <a href="https://crblog.org/blog/blogs/introducing/20261225_introducing.html">Read the whole thing on Circular Reference</a></p>
+  {{source}}
 </section>
 </main>
 
 <footer id="contact" class="contact">
-  <img src="img/avatar.jpg" width="150" height="150" loading="lazy" alt="Scribbled band mascot, labeled “Aftersogn”">
+  {{contact-photo}}
   <div>
-    <h2>dm us for anything</h2>
-    <p>Booking, splits, shows in your town: <a href="https://www.instagram.com/aftersong.316/">@aftersong.316 on Instagram</a></p>
+    <h2>{{contact-title}}</h2>
+    {{contact}}
   </div>
 </footer>
-<script src="shows.js"></script>
+<script type="module" src="/shows.js"></script>
 </body>
 </html>

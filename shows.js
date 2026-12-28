@@ -19,6 +19,7 @@ if (next) {
   const box = document.getElementById('next-show');
   box.querySelector('.next-date').textContent = next.querySelector('time').textContent;
   box.querySelector('.next-place').textContent = next.dataset.place;
+  if (!next.querySelector('img')) box.querySelector('a').textContent = 'see the details';
   box.hidden = false;
 } else {
   document.getElementById('no-shows').hidden = false;
